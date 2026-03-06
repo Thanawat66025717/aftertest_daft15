@@ -232,9 +232,9 @@ class _EditorHomePageState extends State<EditorHomePage> {
           _currentIndex == 0
               ? 'จัดการรถบัส'
               : _currentIndex == 1
-              ? 'จัดการป้ายจอด'
-              : _currentIndex == 2
               ? 'จัดการเส้นทาง'
+              : _currentIndex == 2
+              ? 'จัดการป้ายจอด'
               : 'จัดการจุดพักรถ',
           style: const TextStyle(
             fontWeight: FontWeight.bold,
@@ -334,8 +334,8 @@ class _EditorHomePageState extends State<EditorHomePage> {
               index: _currentIndex,
               children: [
                 _buildBusTab(routeManager),
-                const BusStopEditorPage(),
                 const BusRouteEditorPage(),
+                const BusStopEditorPage(),
                 const RestStopEditorPage(),
               ],
             ),
@@ -372,14 +372,14 @@ class _EditorHomePageState extends State<EditorHomePage> {
               label: 'รถบัส',
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.location_on_outlined),
-              activeIcon: Icon(Icons.location_on),
-              label: 'ป้ายจอด',
-            ),
-            BottomNavigationBarItem(
               icon: Icon(Icons.map_outlined),
               activeIcon: Icon(Icons.map),
               label: 'เส้นทาง',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.location_on_outlined),
+              activeIcon: Icon(Icons.location_on),
+              label: 'ป้ายจอด',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.local_parking_outlined),

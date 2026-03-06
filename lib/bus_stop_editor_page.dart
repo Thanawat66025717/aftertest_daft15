@@ -198,6 +198,24 @@ class _BusStopEditorPageState extends State<BusStopEditorPage> {
                         'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
                     userAgentPackageName: 'com.upbus.app',
                   ),
+                  // --- วาดเส้นทางของแต่ละสาย ---
+                  PolylineLayer(
+                    polylines: _routeManager.allRoutes
+                        .where(
+                          (r) =>
+                              r.pathPoints != null && r.pathPoints!.isNotEmpty,
+                        )
+                        .map(
+                          (route) => Polyline(
+                            points: route.pathPoints!
+                                .map((p) => LatLng(p.latitude, p.longitude))
+                                .toList(),
+                            color: Color(route.colorValue).withOpacity(0.35),
+                            strokeWidth: 3.0,
+                          ),
+                        )
+                        .toList(),
+                  ),
                   MarkerLayer(
                     markers: _routeManager.allStops.map((stop) {
                       final pos = stop.location != null
